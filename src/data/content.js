@@ -21,9 +21,9 @@ export const STATUS = [
   {
     id: 'SYS-AD', sev: 'up',
     es: { title: 'Active Directory · Entra ID', src: 'multisede · GPOs, DNS, DHCP', state: 'OPERATIVO',
-          detail: 'Dominio on-premise e identidad híbrida con Entra ID para una organización con tres sedes: usuarios, grupos, GPOs, DNS y DHCP. Bastionado de los grupos privilegiados con auditoría periódica (PingCastle), unión de equipos delegada y pilotos de Windows LAPS y BitLocker con la clave custodiada en Entra ID.' },
+          detail: 'Dominio on-premise e identidad híbrida con Entra ID para una organización con tres sedes: usuarios, grupos, GPOs, DNS y DHCP. Bastionado de los controladores de dominio y de las cuentas privilegiadas, con auditoría periódica (PingCastle) y cuenta de emergencia; PKI interna de dos niveles, con la raíz desconectada, para los certificados de los servicios internos; unión de equipos delegada y pilotos de Windows LAPS y BitLocker con la clave custodiada en Entra ID.' },
     en: { title: 'Active Directory · Entra ID', src: 'multi-site · GPOs, DNS, DHCP', state: 'OPERATIONAL',
-          detail: 'On-premise domain and hybrid identity with Entra ID for a three-site organization: users, groups, GPOs, DNS and DHCP. Hardening of privileged groups with periodic audits (PingCastle), delegated domain join and pilots of Windows LAPS and BitLocker with keys escrowed in Entra ID.' },
+          detail: 'On-premise domain and hybrid identity with Entra ID for a three-site organization: users, groups, GPOs, DNS and DHCP. Hardening of the domain controllers and privileged accounts, with periodic audits (PingCastle) and an emergency access account; two-tier internal PKI with an offline root for internal service certificates; delegated domain join and pilots of Windows LAPS and BitLocker with keys escrowed in Entra ID.' },
   },
   {
     id: 'SYS-M365', sev: 'up',
@@ -35,16 +35,16 @@ export const STATUS = [
   {
     id: 'SYS-VIRT', sev: 'up',
     es: { title: 'Virtualización · Proxmox VE / PBS', src: 'VMs, contenedores y copias', state: 'OPERATIVO',
-          detail: 'Plataforma virtualizada con copia diaria verificada en Proxmox Backup Server y servicios migrados desde Hyper-V. Copia cifrada del ERP en un NAS aislado, con restauraciones de prueba periódicas. Experiencia previa con VMware y LXC.' },
+          detail: 'Plataforma virtualizada con copia diaria verificada en Proxmox Backup Server y servicios migrados desde Hyper-V. Copias del ERP cifradas, verificadas y fuera de sede, con restauraciones de prueba periódicas, y réplica diaria de datos entre sedes con instantáneas. Experiencia previa con VMware y LXC.' },
     en: { title: 'Virtualization · Proxmox VE / PBS', src: 'VMs, containers & backups', state: 'OPERATIONAL',
-          detail: 'Virtualized platform with verified daily backups to Proxmox Backup Server and services migrated from Hyper-V. Encrypted ERP backups on an isolated NAS, with regular test restores. Previous experience with VMware and LXC.' },
+          detail: 'Virtualized platform with verified daily backups to Proxmox Backup Server and services migrated from Hyper-V. Encrypted, verified off-site ERP backups with regular test restores, and daily cross-site data replication with snapshots. Previous experience with VMware and LXC.' },
   },
   {
     id: 'SYS-NET', sev: 'guard',
     es: { title: 'Red · MikroTik / WireGuard', src: 'VLANs, firewall, VPN', state: 'PROTEGIENDO',
-          detail: 'Routing, VLANs, NAT y firewall en MikroTik RouterOS, y VPN WireGuard para el acceso remoto. Experiencia previa con WatchGuard, switching gestionable y anillos de fibra con RSTP.' },
+          detail: 'Routing, VLANs, NAT y firewall en MikroTik RouterOS, y VPN WireGuard para el acceso remoto; segmentación y endurecimiento de la red de una sede, retirando el equipamiento heredado. Experiencia previa con WatchGuard, switching gestionable y anillos de fibra con RSTP.' },
     en: { title: 'Network · MikroTik / WireGuard', src: 'VLANs, firewall, VPN', state: 'GUARDING',
-          detail: 'Routing, VLANs, NAT and firewall on MikroTik RouterOS, plus WireGuard VPN for remote access. Previous experience with WatchGuard, managed switching and RSTP fibre rings.' },
+          detail: 'Routing, VLANs, NAT and firewall on MikroTik RouterOS, plus WireGuard VPN for remote access; segmentation and hardening of a site network, retiring legacy equipment. Previous experience with WatchGuard, managed switching and RSTP fibre rings.' },
   },
   {
     id: 'SYS-DOC', sev: 'up',
@@ -105,7 +105,7 @@ export const PROJECTS = [
 ];
 
 export const SKILLS = [
-  { es: 'Microsoft', en: 'Microsoft', items: ['Active Directory', 'GPOs', 'Windows Server', 'M365', 'Entra ID', 'Entra Connect', 'Windows LAPS', 'BitLocker', 'Exchange Online', 'Defender', 'Microsoft Graph', 'Intune'] },
+  { es: 'Microsoft', en: 'Microsoft', items: ['Active Directory', 'GPOs', 'Windows Server', 'M365', 'Entra ID', 'Entra Connect', 'Windows LAPS', 'BitLocker', 'Exchange Online', 'Defender', 'Microsoft Graph', 'PKI · AD CS', 'Power Automate', 'Intune'] },
   { es: 'Sistemas operativos', en: 'Operating systems', items: ['Debian', 'Ubuntu', 'SUSE'] },
   { es: 'Virtualización', en: 'Virtualization', items: ['Proxmox VE', 'Proxmox Backup Server', 'VMware', 'LXC', 'Docker', 'Caddy'] },
   { es: 'Redes / Perímetro', en: 'Networking / Perimeter', items: ['MikroTik', 'WireGuard', 'WatchGuard', 'pfSense', 'VLANs', 'VPN'] },
@@ -143,7 +143,7 @@ export const T = {
         role: 'Administrador de Sistemas y Ciberseguridad',
         org: 'Empresa confidencial · sector Defensa',
         period: '2026 – act.',
-        desc: 'Infraestructura IT de tres sedes con CPD propio y administración del tenant de Microsoft 365: Active Directory, Entra ID, Proxmox VE/PBS, MikroTik y puesto de trabajo. Monitorización y SIEM puestos en marcha desde cero, bastionado de Active Directory, copia cifrada del ERP con restauración verificada y ciclo de vida de cuentas automatizado. Documentación completa como código (runbooks y ADR), análisis de riesgos orientado al ENS y casos de negocio para Dirección.',
+        desc: 'Infraestructura IT de tres sedes con CPD propio y administración del tenant de Microsoft 365: Active Directory, Entra ID, Proxmox VE/PBS, MikroTik y puesto de trabajo. Monitorización y SIEM puestos en marcha desde cero, bastionado de Active Directory, PKI interna, modernización de la red, copias del ERP cifradas y verificadas fuera de sede y ciclo de vida de cuentas automatizado. Documentación completa como código (runbooks y ADR), análisis de riesgos orientado al ENS y casos de negocio para Dirección.',
       },
       {
         role: 'Técnico de Soporte IT & Desarrollo SAP B1/HANA',
@@ -188,7 +188,7 @@ export const T = {
         role: 'Systems & Cybersecurity Administrator',
         org: 'Confidential company · Defence sector',
         period: '2026 – now',
-        desc: 'IT infrastructure across three sites with their own data rooms, plus Microsoft 365 tenant administration: Active Directory, Entra ID, Proxmox VE/PBS, MikroTik and endpoints. Monitoring and SIEM built from scratch, Active Directory hardening, encrypted ERP backups with verified restores and automated account lifecycle. Full documentation as code (runbooks and ADRs), ENS-oriented risk analysis and business cases for management.',
+        desc: 'IT infrastructure across three sites with their own data rooms, plus Microsoft 365 tenant administration: Active Directory, Entra ID, Proxmox VE/PBS, MikroTik and endpoints. Monitoring and SIEM built from scratch, Active Directory hardening, internal PKI, network modernization, encrypted and verified off-site ERP backups and automated account lifecycle. Full documentation as code (runbooks and ADRs), ENS-oriented risk analysis and business cases for management.',
       },
       {
         role: 'IT Support Technician & SAP B1/HANA Developer',
